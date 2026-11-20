@@ -30,4 +30,4 @@ One-time setup: the first submission sends an activation email to tamutcca@gmail
 - **GitHub Pages** (`https://ruler10123.github.io/TAMU-TCCA/`): `.github/workflows/deploy.yml` builds and deploys on every push to `main`. In repo Settings → Pages, set Source to **GitHub Actions**.
 - **Vercel**: works with no extra config; the site is served from `/`.
 
-Note: Texas A&M's campus DNS filter blocks `tamu-tcca.vercel.app` (it shows a "connection is not private" warning on campus Wi-Fi). Use the GitHub Pages URL or a custom domain for anything shared with students.
+Note: Texas A&M's campus DNS filter (Cisco Umbrella/OpenDNS) blocks every `*.vercel.app` address, so `tamu-tcca.vercel.app` shows a "connection is not private" warning on campus Wi-Fi. Share the GitHub Pages URL, or put a custom domain on the Vercel project.
