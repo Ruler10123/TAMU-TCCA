@@ -4,9 +4,9 @@ export const site = {
   school: "Texas A&M University",
   founded: 2012,
   email: "tamutcca@gmail.com",
-  meetings: "Every other Monday, 6–7 pm",
+  meetings: "Wednesdays, 5:30–6:30 pm in PSYC 337",
   // Same schedule, phrased to sit mid-sentence: "We meet ___."
-  meetingsInline: "every other Monday from 6 to 7 pm",
+  meetingsInline: "Wednesdays from 5:30 to 6:30 pm in PSYC 337",
   links: {
     discord: "https://discord.gg/gZ9f4Cu",
     facebook: "https://www.facebook.com/tamutzuchi/",
