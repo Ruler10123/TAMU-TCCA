@@ -1,91 +1,33 @@
 # Tzu Chi Collegiate Association at Texas A&M
 
-Welcome to the official website of the Tzu Chi Collegiate Association (TCCA) at Texas A&M University. Founded in 2012, we are dedicated to promoting compassion, charity, and community service while fostering personal growth and leadership among our members.
+Website for the Texas A&M chapter of TCCA, the college branch of the Tzu Chi Foundation.
 
-## About TCCA
+Built with Next.js (static export) and Tailwind CSS.
 
-TCCA is a student organization that exemplifies the spirit of "great mercy even to strangers, and great compassion for all." We focus on:
+## Develop
 
-- 🤝 Community Service & Volunteer Work
-- 🎭 Cultural Events & Education
-- 👥 Leadership Development
-- 💡 Personal Growth
-- 🌱 Environmental Awareness
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # static site in out/
+```
 
-## Website Features
+## Editing content
 
-This website is built with modern technologies to serve our community:
+- Club details (email, meeting time, links): `src/lib/site.ts`
+- Event photos and captions: `src/lib/photos.ts` (images live in `public/`, keep them under ~500 KB)
+- Pages: `src/app/page.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`
 
-- 🚀 Fast and responsive design
-- 📱 Mobile-friendly interface
-- 🔍 Easy access to information about our activities
-- 📝 Simple contact form for inquiries
-- 🔗 Integration with our social media presence
+## Contact form
 
-## Getting Started
+The form posts directly from the browser to [FormSubmit](https://formsubmit.co), which emails each message to tamutcca@gmail.com. No server or API key is needed.
 
-### Prerequisites
+One-time setup: the first submission sends an activation email to tamutcca@gmail.com. Click **Activate Form** in that email; messages are delivered from then on. Afterwards you can swap the email in the endpoint for the random alias FormSubmit provides by setting `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` (e.g. `https://formsubmit.co/ajax/<alias>`).
 
-- Node.js 18.17 or later
-- npm or yarn
+## Deploy
 
-### Installation
+- **GitHub Pages** (`https://ruler10123.github.io/TAMU-TCCA/`): `.github/workflows/deploy.yml` builds and deploys on every push to `main`. In repo Settings → Pages, set Source to **GitHub Actions**.
+- **Vercel**: works with no extra config; the site is served from `/`.
 
-1. Clone the repository:
-   ```bash
-   git clone <your-repo-url>
-   cd tcca-website
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Connect With Us
-
-- Discord: [Join our server](https://discord.gg/gZ9f4Cu)
-- Facebook: [@tamutzuchi](https://www.facebook.com/tamutzuchi/)
-- Monthly Meetings: First Tuesday of every month
-
-## Development
-
-- Run development server: `npm run dev`
-- Build for production: `npm run build`
-- Start production server: `npm start`
-- Run linter: `npm run lint`
-
-## Deployment
-
-The website is deployed using [Vercel](https://vercel.com), making it easy to maintain and update.
-
-### Deployment Steps
-
-1. Push your code to GitHub
-2. Connect your GitHub repository to Vercel
-3. Vercel will automatically deploy your changes
-
-## Contributing
-
-We welcome contributions from our community! If you'd like to improve our website:
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details
+Note: Texas A&M's campus DNS filter blocks `tamu-tcca.vercel.app` (it shows a "connection is not private" warning on campus Wi-Fi). Use the GitHub Pages URL or a custom domain for anything shared with students.

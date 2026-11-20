@@ -1,69 +1,114 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import logo from "../../../public/Reveille.jpg";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "About" };
+
+const missions = [
+  { name: "Charity", body: "Helping people in need, close to home and after disasters." },
+  { name: "Medicine", body: "Free clinics and care for people who can't afford it." },
+  { name: "Education", body: "Schools and programs that teach character alongside skills." },
+  { name: "Humanistic culture", body: "Sharing stories and values that bring out the good in people." },
+];
+
+const values = [
+  { name: "Great mercy", body: "Extending kindness to strangers and anyone in need." },
+  { name: "Great compassion", body: "Caring for all beings with an open heart." },
+  { name: "Humility", body: "Staying modest and respectful in everything we do." },
+  { name: "Character", body: "Building strong morals through service." },
+  { name: "Service", body: "Showing up and doing the work, together." },
+];
+
 export default function About() {
   return (
-    <div className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="lg:text-center mb-12">
-          <h2 className="text-base text-emerald-600 font-semibold tracking-wide uppercase">About Us</h2>
-          <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-            Tzu Chi Collegiate Association
-          </p>
-          <p className="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
-            Founded in 2012 at Texas A&M University
+    <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-20">
+      <header className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div className="max-w-2xl">
+          <h1 className="font-serif text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+            About us
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-stone-600">
+            The Tzu Chi Collegiate Association (TCCA) has been at Texas A&amp;M
+            since {site.founded}. We promote good character, humility, and the
+            spirit of &ldquo;great mercy even to strangers, and great compassion
+            for all.&rdquo;
           </p>
         </div>
+        <Image
+          src={logo}
+          alt="TCCA Texas A&M chapter logo: Reveille in a Tzu Chi uniform, est. 2012"
+          className="mx-auto w-48 md:w-56"
+          sizes="224px"
+        />
+      </header>
 
-        <div className="mt-10">
-          <div className="prose prose-emerald mx-auto lg:max-w-3xl">
-            <p className="text-gray-500 leading-relaxed mb-6">
-              Welcome to TCCA at Texas A&M University. We are dedicated to promoting morals, strengthening character, 
-              and instilling a spirit of &ldquo;great mercy even to strangers, and great compassion for all.&rdquo; Our organization 
-              exemplifies humility, respect, and elegance in character, serving as an example for all young people in our community.
-            </p>
+      <section className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-serif text-3xl font-semibold text-stone-900">Where we come from</h2>
+        <div className="max-w-prose space-y-4 text-lg leading-relaxed text-stone-600">
+          <p>
+            Tzu Chi (慈濟, &ldquo;compassionate relief&rdquo;) was founded in
+            Taiwan in 1966 by Dharma Master Cheng Yen, a Buddhist nun, with a
+            group of housewives who saved a little from their grocery money each
+            day to help the poor. It has since grown into an international
+            humanitarian organization.
+          </p>
+          <p>
+            TCCA is Tzu Chi&apos;s college branch, with chapters at universities
+            across North America. Members are called <em>Tzu Ching</em>, which
+            means &ldquo;compassionate youth.&rdquo;
+          </p>
+        </div>
+      </section>
 
-            <h3 className="text-2xl font-bold text-emerald-900 mt-8 mb-4">Our Mission</h3>
-            <p className="text-gray-500 leading-relaxed mb-6">
-              Our mission is to promote, develop, and execute the four major Tzu Chi missions: charity, medicine, education, 
-              and culture. At the collegiate level, we focus primarily on volunteer work and community service, putting our 
-              values into action and making a positive impact in our community.
-            </p>
-
-            <h3 className="text-2xl font-bold text-emerald-900 mt-8 mb-4">Our Values</h3>
-            <ul className="list-disc text-gray-500 ml-6 space-y-2">
-              <li>Great Mercy: Extending compassion to strangers and those in need</li>
-              <li>Great Compassion: Caring for all beings with an open heart</li>
-              <li>Humility: Maintaining a modest and respectful approach in all actions</li>
-              <li>Character: Building strong moral foundations through service</li>
-              <li>Community Service: Actively participating in volunteer work</li>
-            </ul>
-
-            <h3 className="text-2xl font-bold text-emerald-900 mt-8 mb-4">Get Involved</h3>
-            <p className="text-gray-500 leading-relaxed mb-6">
-              Join our community and be part of something meaningful. We welcome all students who share our values 
-              and wish to make a positive impact. Connect with us through our monthly email list or join our Discord 
-              community to stay updated on upcoming events and volunteer opportunities.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://discord.gg/gZ9f4Cu" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700"
-              >
-                Join Our Discord
-              </a>
-              <a 
-                href="https://www.facebook.com/tamutzuchi/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-emerald-600 bg-white border-emerald-600 hover:bg-emerald-50"
-              >
-                Follow Us on Facebook
-              </a>
+      <section className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="font-serif text-3xl font-semibold text-stone-900">The four missions</h2>
+          <p className="mt-3 text-stone-600">
+            Tzu Chi&apos;s work falls under four missions. As a student group, we
+            focus mostly on charity through volunteering and community service.
+          </p>
+        </div>
+        <dl className="grid gap-6 sm:grid-cols-2">
+          {missions.map((mission) => (
+            <div key={mission.name} className="rounded-2xl bg-emerald-50 p-6">
+              <dt className="font-serif text-xl font-semibold text-emerald-900">{mission.name}</dt>
+              <dd className="mt-2 text-stone-600">{mission.body}</dd>
             </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-serif text-3xl font-semibold text-stone-900">What we value</h2>
+        <dl className="divide-y divide-stone-200 border-y border-stone-200">
+          {values.map((value) => (
+            <div key={value.name} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]">
+              <dt className="font-semibold text-stone-900">{value.name}</dt>
+              <dd className="text-stone-600">{value.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-serif text-3xl font-semibold text-stone-900">Get involved</h2>
+        <div className="max-w-prose">
+          <p className="text-lg leading-relaxed text-stone-600">
+            Every student is welcome. We meet {site.meetingsInline}, and
+            we post events and volunteer sign-ups on Discord.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={site.links.discord} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              Join our Discord
+            </a>
+            <Link href="/contact" className="btn-secondary">
+              Send us a message
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
-} 
+}
